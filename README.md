@@ -23,7 +23,7 @@
 ## 安装
 
 1. 放好原版 `aaa_particles-forge-1.20.1-2.2.3.jar`（保持作者原样，不要改名或改内容）。
-2. 把本 Release 里的 `aaa_particles_android-forge-1.20.1-1.0.0.jar` 放进同一个 `mods/` 目录。
+2. 把本 Release 里的 `aaa_particles_android-forge-1.20.1-1.0.1.jar` 放进同一个 `mods/` 目录。
 3. 启动游戏。日志里出现下面这行即生效：
    ```
    [AAAAndroid] Enabled AAAParticles on Linux ARM64: LINUX_NOT_X64 unsupported=false

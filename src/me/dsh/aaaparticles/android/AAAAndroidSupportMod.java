@@ -28,7 +28,7 @@ public class AAAAndroidSupportMod {
     private static final String NATIVE_RESOURCE = "assets/aaa_particles_android/libEffekseerNativeForJava.so";
     private static final String NATIVE_DIR = "aaa_particles_android";
     private static final String NATIVE_FILE = "libEffekseerNativeForJava.so";
-    private static final long NATIVE_SIZE = 23138408L;
+    private static final long NATIVE_SIZE = 23141392L;
 
     public AAAAndroidSupportMod() {
         try {

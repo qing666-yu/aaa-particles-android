@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="aaa_particles_android"
-version="1.0.0"
+version="1.0.1"
 displayName="AAAParticles Android ARM64"
 authors="qing666-yu"
 description='''Android ARM64 support layer for AAAParticles. Loads the bundled ARM64 Effekseer native library and enables the original mod at runtime. Does not modify the original mod jar. Requires the original AAAParticles mod and a launcher renderer that supports desktop OpenGL 3 (verified with MobileGlues).'''

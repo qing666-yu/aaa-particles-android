@@ -1,3 +1,12 @@
+## v1.0.1 — 修复苦力怕爆炸渲染问题
+
+- 修复苦力怕爆炸渲染问题：小爆炸材质的着色器源码改为拼接为单段后再编译，避免 MobileGlues 处理多段 GLSL 源码时触发原生崩溃
+- 同步更新内置 ARM64 原生库
+
+### 校验值
+
+见 `sha256sums.txt`。
+
 ## v1.0.0 — Android ARM64 兼容层
 
 让 [AAAParticles](https://github.com/ChloePrime/AAAParticles) 能在 Android ARM64 手机（Forge 1.20.1 + MobileGlues）上运行。

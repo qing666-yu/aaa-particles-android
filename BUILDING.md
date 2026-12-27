@@ -28,10 +28,12 @@ java -jar ecj.jar -17 -nowarn -d out src/stub/net/minecraftforge/fml/common/Mod.
   - Effekseer（`Dev/Cpp/Effekseer`、`EffekseerRendererCommon`、`EffekseerRendererGL`、`EffekseerMaterialCompiler`）
   - EffekseerForMultiLanguages：`src/cpp/Core/*.cpp` + `java/dll.cpp`（用 `swig -c++ -java -package Effekseer.swig -o cpp/java/dll.cpp -outdir java/swig/ EffekseerCore.i` 生成）
   - `java/extra_jni.cpp`（新增，导出 `Java_Effekseer_swig_EffekseerCoreJNI_EffekseerManagerCore_1SetCollisionCallback`）
+- 对 Effekseer 的改动：
+  - `Dev/Cpp/EffekseerRendererGL/EffekseerRendererGL/GraphicsDevice.cpp` 的 `Shader::Compile()`：将顶点/片段源码的多段字符串各自拼接成单段后再调用 `glShaderSource`（规避 MobileGlues 多段源码在 Adreno 驱动上触发 NULL 指针而崩溃，修复苦力怕小爆炸材质渲染）
 - 对 EffekseerForMultiLanguages 的改动：
   - `EffekseerManagerCore.h` 增加 `using RawCollisionCallback = bool(*)(const double*, double*);`（按 AAAParticles 调用约定）以及 `SetCollisionCallbackRaw(RawCollisionCallback)` 方法
 - 需要的额外头文件：桌面 GL 头（`GL/gl.h`、`GL/glext.h`、`GL/glcorearb.h`、`KHR/khrplatform.h`，来自 Mesa 的 libgl-dev）
 - 链接：`-lmobileglues -llog -landroid -Wl,--no-undefined`
-- 产物大小：23138408 字节。大小被写死在 `AAAAndroidSupportMod.NATIVE_SIZE`，重新编译后如大小变化需要同步修改。
+- 产物大小：23141392 字节。大小被写死在 `AAAAndroidSupportMod.NATIVE_SIZE`，重新编译后如大小变化需要同步修改。
 
 （完整 CMakeLists 和补丁没有放进本仓库；以上是能复现的要点。需要的话可以另外补。）
