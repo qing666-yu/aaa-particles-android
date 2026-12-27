@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="aaa_particles_android"
+version="1.0.0"
+displayName="AAAParticles Android ARM64"
+authors="qing666-yu"
+description='''Android ARM64 support layer for AAAParticles. Loads the bundled ARM64 Effekseer native library and enables the original mod at runtime. Does not modify the original mod jar. Requires the original AAAParticles mod and a launcher renderer that supports desktop OpenGL 3 (verified with MobileGlues).'''
+
+[[dependencies.aaa_particles_android]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aaa_particles_android]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aaa_particles_android]]
+modId="aaa_particles"
+mandatory=true
+versionRange="[2.0.0,)"
+ordering="AFTER"
+side="BOTH"
