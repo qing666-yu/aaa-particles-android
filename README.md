@@ -1,5 +1,7 @@
 # AAAParticles Android ARM64
 
+![cover](cover.png)
+
 让 [AAAParticles](https://github.com/ChloePrime/AAAParticles) 在 Android ARM64 手机上运行的兼容层 Mod。
 
 - **不修改原版 AAAParticles 的 jar**，原版文件原样放进 `mods/` 即可
