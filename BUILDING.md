@@ -1,5 +1,12 @@
 # 构建说明
 
+## 编译兼容层 Mod（Fabric 1.20.1）
+
+- `fabric.mod.json`：id `aaa_particles_android`，入口 `me.dsh.aaaparticles.android.AAAAndroidSupportFabric`，依赖 `fabricloader >=0.14`、`minecraft ~1.20.1`、`aaa_particles >=2.0.0`、`java >=17`
+- 用 ECJ 编译 `AAAAndroidSupportFabric`（需要 stub 的 `net.fabricmc.api.ClientModInitializer`），打包内嵌同一份原生库为 `assets/aaa_particles_android/libEffekseerNativeForJava.so`
+- 只需要 `fabric.mod.json`、`me/dsh/aaaparticles/android/AAAAndroidSupportFabric.class`、`assets/aaa_particles_android/libEffekseerNativeForJava.so`
+- Fabric 适配点：在客户端入口 `onInitializeClient()` 里加载原生库并翻转 `NativePlatform.LINUX_NOT_X64.unsupported=false`，然后检查 `Effekseer.getDeviceType()`；若还不是 `OPENGL`，复位 `EffekRenderer.INIT`（`AtomicBoolean`）再调用 `EffekRenderer.init()`
+
 ## 编译兼容层 Mod（Java）
 
 需要 JDK 17+（或 ECJ）。

@@ -1,3 +1,15 @@
+## v1.0.2 — 兼容 Minecraft 1.20.1 Fabric
+
+- 新增 Minecraft 1.20.1 Fabric 兼容层：`aaa_particles_android-fabric-1.20.1-1.0.2.jar`
+- 同样不修改原版 jar；需要原版 AAAParticles Fabric 2.2.3 和 Fabric API
+- 修复 Fabric 端初始化顺序问题：原版入口提前调用 `EffekRenderer.init()` 导致 Effekseer 未初始化、创建管理器时崩溃；兼容层现在会检查设备类型并在必要时重新初始化
+- 在 Zalith Launcher 2 的 Fabric 实例（Rapid Optimization）实测进世界、粒子渲染正常
+- Forge 版保持 1.0.1 不变；旧版本与旧文件继续保留
+
+### 校验值
+
+见 `sha256sums.txt`。
+
 ## v1.0.1 — 修复苦力怕爆炸渲染问题
 
 - 修复苦力怕爆炸渲染问题：小爆炸材质的着色器源码改为拼接为单段后再编译，避免 MobileGlues 处理多段 GLSL 源码时触发原生崩溃
