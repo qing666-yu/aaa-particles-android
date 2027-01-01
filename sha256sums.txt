@@ -1,2 +1,4 @@
 fc0d7330a6a0f346525d249ccf96fd1816f5f6285cc45fcf0638ac9b48ff0310  aaa_particles_android-forge-1.20.1-1.0.1.jar
 23b93a5598b0072c0beac26fbda31359f64fc180c9c3243391ae1bb6066f90d2  aaa_particles_android-fabric-1.20.1-1.0.2.jar
+6b4d05624e3ba1a7311bfb68a00429087234775d4d98f092acfadebb8d4430d9  aaa_particles_android-forge-1.20.1-1.0.3.jar
+d87603db2e0d9297b3ae737f373694588d09bf4bef9ea747382e298d848549c2  aaa_particles_android-fabric-1.20.1-1.0.3.jar

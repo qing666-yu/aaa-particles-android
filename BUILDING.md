@@ -28,19 +28,21 @@ java -jar ecj.jar -17 -nowarn -d out src/stub/net/minecraftforge/fml/common/Mod.
 
 ## 构建 ARM64 原生库
 
-原生库为 JNI 共享库，面向 Android ARM64，走的是 EffekseerRendererGL 的**桌面 OpenGL 3** 路径，并在运行时链接启动器提供的 `libmobileglues.so`。
+原生库为 JNI 共享库，面向 Android ARM64，走的是 EffekseerRendererGL 的**桌面 OpenGL 3** 路径。GL 函数**不硬链接** `libmobileglues.so`（否则在 MobileGL 渲染器下会误载入启动器里的旧 MobileGlues，导致着色器编译失败、启动崩溃），而是运行时从启动器当前渲染器（MobileGL 的 `libRendererProxy.so` / MobileGlues 等）动态解析。
 
 - 编译工具：NDK r31-beta1 的 clang（`aarch64-linux-android24-clang++`），C++17，`-O2`
 - 源：
   - Effekseer（`Dev/Cpp/Effekseer`、`EffekseerRendererCommon`、`EffekseerRendererGL`、`EffekseerMaterialCompiler`）
   - EffekseerForMultiLanguages：`src/cpp/Core/*.cpp` + `java/dll.cpp`（用 `swig -c++ -java -package Effekseer.swig -o cpp/java/dll.cpp -outdir java/swig/ EffekseerCore.i` 生成）
   - `java/extra_jni.cpp`（新增，导出 `Java_Effekseer_swig_EffekseerCoreJNI_EffekseerManagerCore_1SetCollisionCallback`）
+  - 自写 glshim：`glshim/gl_trampolines.S`（83 个 AArch64 GL 跳板，`.hidden`）+ `glshim/gl_loader.c`（按 `SDL_OPENGL_LIBRARY`/`LIB_MESA_NAME`/`POJAVEXEC_EGL`/`SDL_EGL_LIBRARY`/`LIBGL_NAME`/`LIBGL`/`POJAV_GL_LIBRARY` 环境变量、`/proc/self/maps`、`RTLD_DEFAULT` 顺序 dlopen/dlsym 解析 83 个 GL 函数，日志标签 `AAAAndroidGL`）
 - 对 Effekseer 的改动：
   - `Dev/Cpp/EffekseerRendererGL/EffekseerRendererGL/GraphicsDevice.cpp` 的 `Shader::Compile()`：将顶点/片段源码的多段字符串各自拼接成单段后再调用 `glShaderSource`（规避 MobileGlues 多段源码在 Adreno 驱动上触发 NULL 指针而崩溃，修复苦力怕小爆炸材质渲染）
 - 对 EffekseerForMultiLanguages 的改动：
   - `EffekseerManagerCore.h` 增加 `using RawCollisionCallback = bool(*)(const double*, double*);`（按 AAAParticles 调用约定）以及 `SetCollisionCallbackRaw(RawCollisionCallback)` 方法
 - 需要的额外头文件：桌面 GL 头（`GL/gl.h`、`GL/glext.h`、`GL/glcorearb.h`、`KHR/khrplatform.h`，来自 Mesa 的 libgl-dev）
-- 链接：`-lmobileglues -llog -landroid -Wl,--no-undefined`
-- 产物大小：23141392 字节。大小被写死在 `AAAAndroidSupportMod.NATIVE_SIZE`，重新编译后如大小变化需要同步修改。
+- 链接：`-llog -landroid -ldl -Wl,--no-undefined`（不再链接 `libmobileglues.so`）
+- 编译后可用 NDK `llvm-strip --strip-debug` 去掉调试段
+- 产物大小：4159544 字节（已去调试符号）。大小被写死在 `AAAAndroidSupportMod.NATIVE_SIZE` 与 Fabric 版的同一常量，重新编译后如大小变化需要同步修改。
 
 （完整 CMakeLists 和补丁没有放进本仓库；以上是能复现的要点。需要的话可以另外补。）

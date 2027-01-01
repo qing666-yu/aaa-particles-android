@@ -1,3 +1,16 @@
+## v1.0.3 — 支持 MobileGL 渲染器
+
+- 支持 MobileGL（DirectVulkan/Magma）渲染器：原生库不再硬链接 `libmobileglues.so`，改为运行时从启动器当前渲染器动态解析 GL 函数；MobileGlues 与 MobileGL 通用
+- 修复在 MobileGL 渲染器下误载入旧 MobileGlues、导致 `UnlitAd` 着色器编译失败与启动崩溃的问题
+- 重新编译 ARM64 原生库并去除调试符号（约 4.2 MB）
+- 两个平台同步更新：`aaa_particles_android-forge-1.20.1-1.0.3.jar`、`aaa_particles_android-fabric-1.20.1-1.0.3.jar`
+- 在 Zalith Launcher 2 的 Forge 与 Fabric 实例实测进世界、粒子渲染正常
+- 旧版本与旧文件继续保留
+
+### 校验值
+
+见 `sha256sums.txt`。
+
 ## v1.0.2 — 兼容 Minecraft 1.20.1 Fabric
 
 - 新增 Minecraft 1.20.1 Fabric 兼容层：`aaa_particles_android-fabric-1.20.1-1.0.2.jar`
